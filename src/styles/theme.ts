@@ -1,4 +1,9 @@
-import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
+import {
+	createSystem,
+	defaultConfig,
+	defineConfig,
+	defineRecipe,
+} from "@chakra-ui/react";
 
 const config = defineConfig({
 	theme: {
@@ -79,37 +84,56 @@ const config = defineConfig({
 						_dark: "rgba(243,236,225,0.14)",
 					},
 				},
-				"accent.solid": {
-					value: { base: "{colors.accent.500}", _dark: "{colors.accent.400}" },
-				},
-				"accent.solidHover": {
-					value: { base: "{colors.accent.600}", _dark: "{colors.accent.300}" },
-				},
-				"accent.solidActive": {
-					value: { base: "{colors.accent.700}", _dark: "{colors.accent.200}" },
-				},
-				"accent.subtle": {
-					value: { base: "{colors.accent.100}", _dark: "{colors.accent.900}" },
-				},
-				"accent.fg": {
-					value: { base: "{colors.accent.700}", _dark: "{colors.accent.300}" },
-				},
-				"accent2.solid": {
-					value: {
-						base: "{colors.accent2.500}",
-						_dark: "{colors.accent2.400}",
+				accent: {
+					solid: {
+						value: {
+							base: "{colors.accent.500}",
+							_dark: "{colors.accent.400}",
+						},
+					},
+					solidHover: {
+						value: {
+							base: "{colors.accent.600}",
+							_dark: "{colors.accent.300}",
+						},
+					},
+					solidActive: {
+						value: {
+							base: "{colors.accent.700}",
+							_dark: "{colors.accent.200}",
+						},
+					},
+					subtle: {
+						value: {
+							base: "{colors.accent.100}",
+							_dark: "{colors.accent.900}",
+						},
+					},
+					fg: {
+						value: {
+							base: "{colors.accent.700}",
+							_dark: "{colors.accent.300}",
+						},
 					},
 				},
-				"accent2.subtle": {
-					value: {
-						base: "{colors.accent2.100}",
-						_dark: "{colors.accent2.900}",
+				accent2: {
+					solid: {
+						value: {
+							base: "{colors.accent2.500}",
+							_dark: "{colors.accent2.400}",
+						},
 					},
-				},
-				"accent2.fg": {
-					value: {
-						base: "{colors.accent2.700}",
-						_dark: "{colors.accent2.300}",
+					subtle: {
+						value: {
+							base: "{colors.accent2.100}",
+							_dark: "{colors.accent2.900}",
+						},
+					},
+					fg: {
+						value: {
+							base: "{colors.accent2.700}",
+							_dark: "{colors.accent2.300}",
+						},
 					},
 				},
 			},
@@ -134,10 +158,15 @@ const config = defineConfig({
 				},
 			},
 		},
+		recipes: {
+			heading: defineRecipe({
+				base: { fontWeight: "400" },
+			}),
+		},
 	},
 	globalCss: {
 		body: { bg: "bg", color: "text", fontFamily: "body" },
-		"h1, h2, h3, h4": { fontFamily: "heading", fontWeight: "400" },
+		"h1, h2, h3, h4": { fontFamily: "heading" },
 		"::selection": { background: "accent.subtle" },
 		":focus-visible": {
 			outline: "2px solid",
