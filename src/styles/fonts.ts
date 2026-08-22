@@ -1,13 +1,13 @@
-import { Caprasimo, Figtree } from "next/font/google";
+import localFont from "next/font/local";
 
-export const caprasimo = Caprasimo({
+export const caprasimo = localFont({
+	src: "./fonts/caprasimo-400.woff2",
 	variable: "--font-caprasimo",
-	subsets: ["latin"],
 	weight: "400",
 });
 
-export const figtree = Figtree({
+export const figtree = localFont({
+	src: "./fonts/figtree-400.woff2",
 	variable: "--font-figtree",
-	subsets: ["latin"],
 	weight: "400",
 });

@@ -14,12 +14,17 @@ export function Footer() {
 			>
 				<Text>&copy; {new Date().getFullYear()} Dominik Kralj</Text>
 				<HStack gap="4">
-					<Link href="https://github.com/kralj-dominik" color="inherit">
+					<Link
+						href="https://github.com/kralj-dominik"
+						color="inherit"
+						target="_blank"
+					>
 						GitHub
 					</Link>
 					<Link
 						href="https://www.linkedin.com/in/dominik-kralj-637568210/"
 						color="inherit"
+						target="_blank"
 					>
 						LinkedIn
 					</Link>

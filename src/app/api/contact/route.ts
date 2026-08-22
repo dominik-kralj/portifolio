@@ -25,6 +25,7 @@ export async function POST(request: Request) {
 	});
 
 	if (error) {
+		console.error("Resend error:", error);
 		return Response.json({ error: "Failed to send" }, { status: 500 });
 	}
 

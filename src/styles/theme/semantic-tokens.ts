@@ -23,6 +23,14 @@ export const semanticTokens = defineSemanticTokens({
 				_dark: "rgba(243,236,225,0.14)",
 			},
 		},
+		border: {
+			DEFAULT: {
+				value: {
+					_light: "{colors.neutral.400}",
+					_dark: "{colors.neutral.600}",
+				},
+			},
+		},
 		accent: {
 			solid: {
 				value: {

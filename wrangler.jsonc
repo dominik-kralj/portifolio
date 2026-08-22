@@ -1,0 +1,21 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "portifolio",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-08-22",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	}
+	// Deliberately NO WORKER_SELF_REFERENCE / R2 cache / IMAGES bindings.
+	// The self-reference and R2 bucket only exist to serve OpenNext's incremental
+	// cache, and this site has no ISR/revalidated routes to cache. The IMAGES
+	// binding is for next/image, and the one photo here is a plain <img>.
+	// "name" must match the Worker that Workers Builds deploys to.
+	// RESEND_API_KEY is a secret, not a var — set it with:
+	//   npx wrangler secret put RESEND_API_KEY
+}

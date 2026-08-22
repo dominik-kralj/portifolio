@@ -1,16 +1,25 @@
 "use client";
 
-import { Button, Collapsible, HStack, Link, Text, VStack } from "@chakra-ui/react";
+import {
+	Button,
+	Collapsible,
+	HStack,
+	Link,
+	Text,
+	VStack,
+} from "@chakra-ui/react";
 import { forwardRef, useState } from "react";
+import { ColorModeButton } from "@/components/ui/color-mode";
 import { Section } from "@/components/Section";
 import { NAV_ITEMS } from "@/content/site";
 
 type Props = {
 	activeId: string;
+	onNavigate: (id: string) => void;
 };
 
 export const Header = forwardRef<HTMLDivElement, Props>(function Header(
-	{ activeId },
+	{ activeId, onNavigate },
 	ref,
 ) {
 	const [open, setOpen] = useState(false);
@@ -20,9 +29,18 @@ export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 			key={id}
 			href={`#${id}`}
 			cursor="pointer"
-			onClick={onClick}
+			onClick={(event) => {
+				const target = document.getElementById(id);
+				if (!target) return;
+
+				event.preventDefault();
+				target.scrollIntoView();
+				history.replaceState(null, "", `#${id}`);
+				onNavigate(id);
+				onClick?.();
+			}}
 			aria-current={activeId === id ? "location" : undefined}
-			color={activeId === id ? "accent.solid" : undefined}
+			color={activeId === id ? "accent.solid" : "text"}
 		>
 			{label}
 		</Link>
@@ -63,6 +81,8 @@ export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 						>
 							{open ? "Close" : "Menu"}
 						</Collapsible.Trigger>
+
+						<ColorModeButton />
 					</HStack>
 				</HStack>
 

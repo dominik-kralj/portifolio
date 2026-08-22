@@ -1,4 +1,12 @@
-import { Box, Heading, HStack, SimpleGrid, Text } from "@chakra-ui/react";
+import {
+	Box,
+	Heading,
+	HStack,
+	Image,
+	SimpleGrid,
+	Stack,
+	Text,
+} from "@chakra-ui/react";
 import { Eyebrow } from "@/components/Eyebrow";
 import { CURRENTLY, STATS } from "@/content/site";
 
@@ -38,20 +46,32 @@ export function About() {
 						))}
 					</HStack>
 				</Box>
-				<Box
-					bg="accent2.subtle"
-					borderRadius="lg"
-					p="6"
-					borderWidth="2px"
-					borderColor="accent2.solid"
-				>
-					<Text fontFamily="heading" fontSize="18px" color="accent2.fg" mb="2">
-						Currently
-					</Text>
-					<Text fontSize="14px" lineHeight="1.6">
-						{CURRENTLY}
-					</Text>
-				</Box>
+				<Stack gap="6">
+					<Image
+						src="/dominik.jpg"
+						alt="Dominik Kralj"
+						width="100%"
+						aspectRatio="1"
+						objectFit="cover"
+						borderRadius="lg"
+						borderWidth="2px"
+						borderColor="accent2.solid"
+					/>
+					<Box
+						bg="accent2.subtle"
+						borderRadius="lg"
+						p="6"
+						borderWidth="2px"
+						borderColor="accent2.solid"
+					>
+						<Text fontFamily="heading" fontSize="18px" color="accent2.fg" mb="2">
+							Currently
+						</Text>
+						<Text fontSize="14px" lineHeight="1.6">
+							{CURRENTLY}
+						</Text>
+					</Box>
+				</Stack>
 			</SimpleGrid>
 		</Box>
 	);
