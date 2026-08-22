@@ -13,13 +13,13 @@ export function OffTheClock() {
 				{HOBBIES.map((hobby) => (
 					<Box
 						key={hobby.title}
-						bg="accent.subtle"
+						bg={hobby.bg}
 						borderRadius="lg"
 						p="5"
 						transition="transform 0.15s ease"
 						_hover={{ transform: "translateY(-3px) rotate(-0.5deg)" }}
 					>
-						<Text fontWeight="700" fontSize="17px" color="accent.fg" mb="2">
+						<Text fontWeight="700" fontSize="17px" color={hobby.ink} mb="2">
 							{hobby.title}
 						</Text>
 						<Text fontSize="14px" lineHeight="1.6" opacity="0.85">

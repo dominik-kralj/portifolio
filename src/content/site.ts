@@ -83,11 +83,28 @@ export const EXPERIENCE = [
 ];
 
 export const HOBBIES = [
-	{ title: "Hiking", blurb: "Trading the desk for a trail on weekends." },
-	{ title: "Tennis", blurb: "On the court whenever I can make time." },
+	{
+		title: "Hiking",
+		blurb: "Trading the desk for a trail on weekends.",
+		bg: "accent.subtle",
+		ink: "accent.fg",
+	},
+	{
+		title: "Tennis",
+		blurb: "On the court whenever I can make time.",
+		bg: "accent2.subtle",
+		ink: "accent2.fg",
+	},
 	{
 		title: "Gym",
 		blurb: "Regular strength training to balance out the sitting.",
+		bg: "neutral.200",
+		ink: "neutral.800",
 	},
-	{ title: "Dog walking", blurb: "Daily walks with my dog." },
+	{
+		title: "Dog walking",
+		blurb: "Daily walks with my dog.",
+		bg: "accent.subtle",
+		ink: "accent.fg",
+	},
 ];

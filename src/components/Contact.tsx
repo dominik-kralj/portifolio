@@ -11,12 +11,32 @@ import {
 import { useState } from "react";
 import { Eyebrow } from "@/components/Eyebrow";
 
-export function Contact() {
-	const [submitted, setSubmitted] = useState(false);
+type Status = "idle" | "sending" | "sent" | "error";
 
-	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+export function Contact() {
+	const [status, setStatus] = useState<Status>("idle");
+
+	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		setSubmitted(true);
+		setStatus("sending");
+
+		const form = e.currentTarget;
+		const data = Object.fromEntries(new FormData(form));
+
+		try {
+			const res = await fetch("/api/contact", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(data),
+			});
+
+			if (!res.ok) throw new Error("Request failed");
+
+			setStatus("sent");
+			form.reset();
+		} catch {
+			setStatus("error");
+		}
 	};
 
 	return (
@@ -72,12 +92,24 @@ export function Contact() {
 						</chakra.label>
 						<Textarea id="contact-message" name="message" required minH="110px" />
 					</Box>
-					<Button type="submit" alignSelf="center" mt="2" px="8">
-						{submitted ? "Sent!" : "Send message"}
+					<Button
+						type="submit"
+						alignSelf="center"
+						mt="2"
+						px="8"
+						loading={status === "sending"}
+						disabled={status === "sending"}
+					>
+						{status === "sent" ? "Sent!" : "Send message"}
 					</Button>
-					{submitted && (
+					{status === "sent" && (
 						<Text textAlign="center" fontSize="13px" color="accent.fg">
 							Thanks — I&apos;ll write back soon.
+						</Text>
+					)}
+					{status === "error" && (
+						<Text textAlign="center" fontSize="13px" color="red.500">
+							Something went wrong — try again, or email me directly.
 						</Text>
 					)}
 				</Stack>
