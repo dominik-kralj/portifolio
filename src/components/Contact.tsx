@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	Box,
 	Button,
@@ -30,11 +32,21 @@ export function Contact() {
 				body: JSON.stringify(data),
 			});
 
-			if (!res.ok) throw new Error("Request failed");
+			if (!res.ok) {
+				// Keep the server's reason instead of collapsing every failure into
+				// one generic message — "not configured" needs a different response
+				// from "invalid email".
+				const detail = await res
+					.json()
+					.then((b) => b?.error)
+					.catch(() => null);
+				throw new Error(detail ?? `Request failed (${res.status})`);
+			}
 
 			setStatus("sent");
 			form.reset();
-		} catch {
+		} catch (err) {
+			console.error("Contact form:", err);
 			setStatus("error");
 		}
 	};
@@ -54,8 +66,25 @@ export function Contact() {
 			<Text color="textMuted" fontSize="15px" mb="6">
 				No sales pitches, I promise. Just tell me what&apos;s up.
 			</Text>
-			<chakra.form onSubmit={handleSubmit}>
+			<chakra.form
+				onSubmit={handleSubmit}
+				onInput={() => {
+					if (status === "sent" || status === "error") setStatus("idle");
+				}}
+			>
 				<Stack gap="4" bg="surface" p="6" borderRadius="lg">
+					<chakra.input
+						type="text"
+						name="website"
+						tabIndex={-1}
+						autoComplete="off"
+						aria-hidden="true"
+						pos="absolute"
+						left="-9999px"
+						w="1px"
+						h="1px"
+						opacity="0"
+					/>
 					<Box>
 						<chakra.label
 							htmlFor="contact-name"

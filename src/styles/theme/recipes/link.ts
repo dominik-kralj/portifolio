@@ -10,7 +10,7 @@ export const linkRecipe = defineRecipe({
 			plain: {
 				_hover: {
 					textDecoration: "none",
-					color: "accent.solid",
+					color: "accent.fg",
 				},
 			},
 		},

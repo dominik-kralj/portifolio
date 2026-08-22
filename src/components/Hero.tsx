@@ -1,4 +1,4 @@
-import { Badge, Button, Heading, HStack, Link, Text } from "@chakra-ui/react";
+import { Badge, Button, Heading, HStack, Text } from "@chakra-ui/react";
 import { Section } from "@/components/Section";
 
 export function Hero() {
@@ -22,19 +22,18 @@ export function Hero() {
 				— using React, Next.js, and TypeScript.
 			</Text>
 			<HStack gap="3" flexWrap="wrap">
-				<Link href="#work">
-					<Button>See my work</Button>
-				</Link>
-				<Link href="#contact">
-					<Button
-						variant="outline"
-						borderWidth="2px"
-						borderColor="accent2.solid"
-						color="accent2.fg"
-					>
-						Say hello
-					</Button>
-				</Link>
+				<Button asChild>
+					<a href="#work">See my work</a>
+				</Button>
+				<Button
+					asChild
+					variant="outline"
+					borderWidth="2px"
+					borderColor="accent2.solid"
+					color="accent2.fg"
+				>
+					<a href="#contact">Say hello</a>
+				</Button>
 			</HStack>
 		</Section>
 	);

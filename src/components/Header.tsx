@@ -40,7 +40,7 @@ export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 				onClick?.();
 			}}
 			aria-current={activeId === id ? "location" : undefined}
-			color={activeId === id ? "accent.solid" : "text"}
+			color={activeId === id ? "accent.fg" : "text"}
 		>
 			{label}
 		</Link>
@@ -54,18 +54,26 @@ export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 						Dominik Kralj
 					</Text>
 
-					<HStack as="nav" gap="md" display={{ base: "none", md: "flex" }}>
+					<HStack
+						as="nav"
+						aria-label="Main"
+						gap="md"
+						display={{ base: "none", md: "flex" }}
+					>
 						{NAV_ITEMS.map(({ id, label }) => navLink(id, label))}
 					</HStack>
 
 					<HStack gap="sm">
-						<Link
-							href="/resume.pdf"
-							download="Dominik-Kralj-CV.pdf"
-							target="_blank"
-						>
-							<Button>Resume</Button>
-						</Link>
+						<Button asChild>
+							<a
+								href="/resume.pdf"
+								download="Dominik-Kralj-CV.pdf"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Resume
+							</a>
+						</Button>
 
 						<Collapsible.Trigger
 							aria-label={open ? "Close menu" : "Open menu"}
@@ -89,6 +97,7 @@ export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 				<Collapsible.Content display={{ md: "none" }}>
 					<VStack
 						as="nav"
+						aria-label="Mobile"
 						align="stretch"
 						gap="sm"
 						pt="4"

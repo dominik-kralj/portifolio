@@ -12,12 +12,15 @@ export function Footer() {
 				fontSize="13px"
 				color="textMuted"
 			>
-				<Text>&copy; {new Date().getFullYear()} Dominik Kralj</Text>
+				<Text suppressHydrationWarning>
+					&copy; {new Date().getFullYear()} Dominik Kralj
+				</Text>
 				<HStack gap="4">
 					<Link
 						href="https://github.com/dominik-kralj"
 						color="inherit"
 						target="_blank"
+						rel="noopener noreferrer"
 					>
 						GitHub
 					</Link>
@@ -25,6 +28,7 @@ export function Footer() {
 						href="https://www.linkedin.com/in/dominik-kralj-637568210/"
 						color="inherit"
 						target="_blank"
+						rel="noopener noreferrer"
 					>
 						LinkedIn
 					</Link>
