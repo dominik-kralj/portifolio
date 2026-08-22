@@ -2,7 +2,9 @@ import { defineRecipe } from "@chakra-ui/react";
 
 export const buttonRecipe = defineRecipe({
 	base: {
-		fontFamily: "heading",
+		fontFamily: "body",
+		fontWeight: "semibold",
+		fontSize: "15px",
 	},
 	variants: {
 		variant: {
