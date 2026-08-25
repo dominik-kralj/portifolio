@@ -22,6 +22,9 @@ export const PROJECTS = [
 			"A recipe app that starts from what’s already in your kitchen. Keep your recipes and pantry in one place, and an AI chef suggests what you can actually cook tonight — no shopping trip required. Auth, data, and the AI calls all run server-side through Supabase, so no API key ever reaches the browser.",
 		tags: ["React", "Vite", "Supabase", "AI"],
 		href: "https://lets-cook-2-0.vercel.app/",
+		image: "/project-lets-cook.jpg",
+		imageAlt:
+			"Let’s Cook landing page: the headline “Cook with intention” beside a photo of three plated dishes, above feature cards for Recipes, Favorites, Pantry and AI Suggestions.",
 		note: "The database naps on Supabase’s free tier. If it’s asleep when you visit, message me and I’ll wake it up.",
 	},
 	{
@@ -30,6 +33,9 @@ export const PROJECTS = [
 			"A shop window and ordering site for a family farm near Jastrebarsko that grows garlic and sweet potatoes. Product catalogue with per-kilo pricing, an order form that collects delivery details, and a map so customers can actually find the place. Built in Astro for a near-zero JS payload.",
 		tags: ["Astro", "Cloudflare Workers", "Google Maps"],
 		href: "https://luk-i-strijela.kraljdominik97.workers.dev/",
+		image: "/project-luk-i-strijela.jpg",
+		imageAlt:
+			"OPG Luk i strijela homepage: the farm name over a wide photograph of planted vegetable rows running toward hills, with a “Pogledaj ponudu” call to action.",
 	},
 	{
 		title: "Social Platform & Creator Monetization App",

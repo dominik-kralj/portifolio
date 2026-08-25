@@ -22,7 +22,7 @@ export function OffTheClock() {
 						<Text fontWeight="700" fontSize="17px" color={hobby.ink} mb="2">
 							{hobby.title}
 						</Text>
-						<Text fontSize="14px" lineHeight="1.6" opacity="0.85">
+						<Text fontSize="14px" lineHeight="1.6">
 							{hobby.blurb}
 						</Text>
 					</Box>

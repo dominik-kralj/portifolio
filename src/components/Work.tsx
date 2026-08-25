@@ -1,4 +1,13 @@
-import { Badge, Box, Heading, HStack, Link, Stack, Text } from "@chakra-ui/react";
+import {
+	Badge,
+	Box,
+	Heading,
+	HStack,
+	Image,
+	Link,
+	Stack,
+	Text,
+} from "@chakra-ui/react";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PROJECTS } from "@/content/site";
 
@@ -18,7 +27,26 @@ export function Work() {
 			</Heading>
 			<Stack gap="6">
 				{PROJECTS.map((project) => (
-					<Box key={project.title} bg="bg" borderRadius="md" p="4" boxShadow="md">
+					<Box
+						key={project.title}
+						bg="bg"
+						borderRadius="md"
+						overflow="hidden"
+						boxShadow="md"
+					>
+						{project.image && (
+							<Image
+								src={project.image}
+								alt={project.imageAlt}
+								width="100%"
+								aspectRatio="12 / 5"
+								objectFit="cover"
+								objectPosition="top"
+								borderBottomWidth="1px"
+								borderColor="divider"
+							/>
+						)}
+						<Box p="4">
 						<HStack justifyContent="space-between" alignItems="baseline" gap="3" mb="2">
 							<Text fontWeight="700" fontSize="20px">
 								{project.title}
@@ -52,6 +80,7 @@ export function Work() {
 								{project.note}
 							</Text>
 						)}
+						</Box>
 					</Box>
 				))}
 			</Stack>

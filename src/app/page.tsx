@@ -1,6 +1,6 @@
 "use client";
 
-import { Box } from "@chakra-ui/react";
+import { Box, chakra } from "@chakra-ui/react";
 import { memo, useCallback, useEffect, useState } from "react";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
@@ -18,7 +18,7 @@ import { NAV_ITEMS } from "@/content/site";
 // from re-rendering the whole page (each one was a ~200ms long task on mobile).
 const MainSections = memo(function MainSections() {
 	return (
-		<Section as="main">
+		<Section as="main" id="main-content" tabIndex={-1}>
 			<About />
 			<Work />
 			<Skills />
@@ -100,6 +100,21 @@ export default function Home() {
 
 	return (
 		<Box style={{ "--header-height": `${headerHeight}px` } as React.CSSProperties}>
+			<chakra.a
+				href="#main-content"
+				pos="absolute"
+				left="-9999px"
+				zIndex="skipLink"
+				bg="accent.subtle"
+				color="accent.fg"
+				px="4"
+				py="3"
+				borderRadius="md"
+				fontWeight="600"
+				_focus={{ left: "16px", top: "16px" }}
+			>
+				Skip to content
+			</chakra.a>
 			<Header ref={headerRef} activeId={activeId} onNavigate={setActiveId} />
 			<MemoHero />
 

@@ -30,7 +30,7 @@ export function Experience() {
 									&middot; {job.company}
 								</Text>
 							</Text>
-							<Text fontSize="14px" lineHeight="1.65" opacity="0.85">
+							<Text fontSize="14px" lineHeight="1.65">
 								{job.description}
 							</Text>
 						</Box>

@@ -47,7 +47,15 @@ export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 	);
 
 	return (
-		<Section ref={ref} as="header" pos="sticky" top="0" zIndex="sticky" bg="bg">
+		<Section
+			ref={ref}
+			as="header"
+			pos="sticky"
+			top="0"
+			zIndex="sticky"
+			bg="bg"
+			py={{ base: "md", md: "xl" }}
+		>
 			<Collapsible.Root open={open} onOpenChange={(d) => setOpen(d.open)}>
 				<HStack justifyContent="space-between">
 					<Text as="span" fontFamily="heading" fontWeight="400" fontSize="17px">

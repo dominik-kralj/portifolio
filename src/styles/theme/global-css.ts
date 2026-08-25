@@ -6,7 +6,7 @@ export const globalCss = defineGlobalStyles({
 	"::selection": { background: "accent.subtle" },
 	":focus-visible": {
 		outline: "2px solid",
-		outlineColor: "accent.solid",
+		outlineColor: "accent.fg",
 		outlineOffset: "2px",
 	},
 });

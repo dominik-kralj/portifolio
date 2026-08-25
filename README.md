@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Dominik Kralj
 
-## Getting Started
+Personal portfolio site. Live at
+**[portifolio.kraljdominik97.workers.dev](https://portifolio.kraljdominik97.workers.dev)**.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, Turbopack) + **React 19**
+- **Chakra UI v3** with a custom theme — tokens in `src/styles/theme/`
+- **Resend** for contact-form delivery, via a single API route
+- **Cloudflare Workers**, built with [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare)
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The contact form needs a Resend key. Create `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+RESEND_API_KEY=re_...
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Preview the real Workers runtime
 
-## Learn More
+`next dev` runs on Node; production runs on **workerd**, which behaves
+differently. To exercise the actual runtime locally:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.local .dev.vars   # wrangler reads .dev.vars, not .env.local
+npm run preview           # opennextjs-cloudflare build && wrangler dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The repo is connected to Cloudflare Workers Builds — **pushing to `main`
+deploys**. The dashboard must be configured with:
 
-## Deploy on Vercel
+| Setting | Value |
+|---|---|
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`RESEND_API_KEY` lives in **Workers → portifolio → Settings → Variables and
+Secrets**, and must be of type **Secret**. Plain-text vars set in the dashboard
+are deleted on the next deploy, because `keep_vars` defaults to `false` and
+`wrangler.jsonc` is the source of truth.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To deploy by hand instead:
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
+## Layout
+
+```
+src/
+  app/           routes, metadata, icons, OG image, /api/contact
+  components/    one component per section
+  content/site.ts  all copy and project data
+  styles/theme/  tokens, semantic tokens, recipes
+```
+
+Content lives in `src/content/site.ts` — editing copy or adding a project
+should not require touching a component.
+
+## Known gaps
+
+- `/api/contact` has no rate limiting. It is public and can burn the Resend
+  quota; needs a Cloudflare WAF rule or Rate Limiting binding.
+- No CSP. Emotion injects inline styles at runtime, so a useful policy needs
+  nonces threaded through the Chakra provider.

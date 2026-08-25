@@ -2,6 +2,19 @@ import { defineSemanticTokens } from "@chakra-ui/react";
 
 export const semanticTokens = defineSemanticTokens({
 	colors: {
+		// Chakra resolves focus rings from colors.colorPalette.focusRing and every
+		// component defaults to the gray palette. Its default is gray.400, which
+		// is 2.15:1 on our light bg and fails WCAG 2.2's 3:1 for non-text.
+		// Must use _light (not base) — Chakra defines its own under _light, and a
+		// condition key outranks the base value.
+		gray: {
+			focusRing: {
+				value: {
+					_light: "{colors.accent.700}",
+					_dark: "{colors.accent.300}",
+				},
+			},
+		},
 		bg: {
 			value: { base: "#f5ead8", _dark: "#211d17" },
 		},
@@ -32,6 +45,12 @@ export const semanticTokens = defineSemanticTokens({
 			},
 		},
 		accent: {
+			focusRing: {
+				value: {
+					_light: "{colors.accent.700}",
+					_dark: "{colors.accent.300}",
+				},
+			},
 			solid: {
 				value: {
 					base: "{colors.accent.500}",
