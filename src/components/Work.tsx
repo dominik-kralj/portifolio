@@ -37,6 +37,13 @@ export function Work() {
 						{project.image && (
 							<Image
 								src={project.image}
+								srcSet={
+									project.imageSmall
+										? `${project.imageSmall} 500w, ${project.image} 1000w`
+										: undefined
+								}
+								// Card is full-bleed inside a 1080px container less its padding.
+								sizes="(min-width: 1120px) 1016px, 100vw"
 								alt={project.imageAlt}
 								loading="lazy"
 								decoding="async"

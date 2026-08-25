@@ -23,6 +23,7 @@ export const PROJECTS = [
 		tags: ["React", "Vite", "Supabase", "AI"],
 		href: "https://lets-cook-2-0.vercel.app/",
 		image: "/project-lets-cook.webp",
+		imageSmall: "/project-lets-cook-500.webp",
 		imageAlt:
 			"Let’s Cook landing page: the headline “Cook with intention” beside a photo of three plated dishes, above feature cards for Recipes, Favorites, Pantry and AI Suggestions.",
 		note: "The database naps on Supabase’s free tier. If it’s asleep when you visit, message me and I’ll wake it up.",
@@ -34,6 +35,7 @@ export const PROJECTS = [
 		tags: ["Astro", "Cloudflare Workers", "Google Maps"],
 		href: "https://luk-i-strijela.kraljdominik97.workers.dev/",
 		image: "/project-luk-i-strijela.webp",
+		imageSmall: "/project-luk-i-strijela-500.webp",
 		imageAlt:
 			"OPG Luk i strijela homepage: the farm name over a wide photograph of planted vegetable rows running toward hills, with a “Pogledaj ponudu” call to action.",
 	},
