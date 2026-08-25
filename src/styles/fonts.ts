@@ -14,5 +14,10 @@ export const figtree = localFont({
 	src: "./fonts/figtree-variable.woff2",
 	variable: "--font-figtree",
 	weight: "300 900",
-	display: "swap",
+	// "optional" rather than "swap": body text is the LCP element, and swap
+	// paints fallback text then repaints when the webfont lands — LCP records
+	// the later paint (measured elementRenderDelay of 1208ms). "optional" skips
+	// that repaint. The font is preloaded, so it still applies on all but the
+	// slowest first loads, and is cached from then on.
+	display: "optional",
 });
