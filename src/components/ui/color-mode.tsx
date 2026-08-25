@@ -63,7 +63,7 @@ export const ColorModeButton = forwardRef<
 	const { colorMode, toggleColorMode } = useColorMode();
 
 	return (
-		<ClientOnly fallback={<Skeleton boxSize="8" borderRadius="md" />}>
+		<ClientOnly fallback={<Skeleton boxSize="9" borderRadius="md" />}>
 			<IconButton
 				ref={ref}
 				onClick={toggleColorMode}
