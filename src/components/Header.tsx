@@ -8,6 +8,7 @@ import {
 	Text,
 	VStack,
 } from "@chakra-ui/react";
+import type { SVGProps } from "react";
 import { forwardRef, useState } from "react";
 import { ColorModeButton } from "@/components/ui/color-mode";
 import { Section } from "@/components/Section";
@@ -17,6 +18,40 @@ type Props = {
 	activeId: string;
 	onNavigate: (id: string) => void;
 };
+
+function MenuIcon(props: SVGProps<SVGSVGElement>) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			width="1em"
+			height="1em"
+			{...props}
+		>
+			<path d="M4 6h16M4 12h16M4 18h16" />
+		</svg>
+	);
+}
+
+function CloseIcon(props: SVGProps<SVGSVGElement>) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			width="1em"
+			height="1em"
+			{...props}
+		>
+			<path d="M6 6l12 12M18 6L6 18" />
+		</svg>
+	);
+}
 
 export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 	{ activeId, onNavigate },
@@ -83,19 +118,22 @@ export const Header = forwardRef<HTMLDivElement, Props>(function Header(
 							</a>
 						</Button>
 
+						{/* Icon-only: the "Menu"/"Close" label was 59px wide and the
+						    mobile header only has ~6px of slack at 360px. boxSize="9"
+						    matches the colour-mode toggle beside it. */}
 						<Collapsible.Trigger
 							aria-label={open ? "Close menu" : "Open menu"}
 							display={{ base: "inline-flex", md: "none" }}
 							alignItems="center"
 							justifyContent="center"
-							px="3"
-							py="2"
+							boxSize="9"
 							borderRadius="md"
-							fontSize="sm"
-							fontWeight="600"
+							fontSize="18px"
+							color="text"
 							cursor="pointer"
+							_hover={{ bg: "surface" }}
 						>
-							{open ? "Close" : "Menu"}
+							{open ? <CloseIcon /> : <MenuIcon />}
 						</Collapsible.Trigger>
 
 						<ColorModeButton />
