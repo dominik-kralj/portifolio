@@ -38,6 +38,8 @@ export function Work() {
 							<Image
 								src={project.image}
 								alt={project.imageAlt}
+								loading="lazy"
+								decoding="async"
 								width="100%"
 								aspectRatio="12 / 5"
 								objectFit="cover"

@@ -50,6 +50,8 @@ export function About() {
 					<Image
 						src="/dominik.jpg"
 						alt="Dominik Kralj"
+						loading="lazy"
+						decoding="async"
 						width="100%"
 						aspectRatio="1"
 						objectFit="cover"
