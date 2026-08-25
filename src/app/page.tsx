@@ -104,7 +104,7 @@ export default function Home() {
 				href="#main-content"
 				pos="absolute"
 				left="-9999px"
-				zIndex="skipLink"
+				zIndex="skipNav"
 				bg="accent.subtle"
 				color="accent.fg"
 				px="4"
